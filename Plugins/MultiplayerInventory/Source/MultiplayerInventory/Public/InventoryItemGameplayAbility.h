@@ -24,6 +24,10 @@ public:
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category="Inventory|Item")
     bool bConsumeOnUse = false;
 
+    /** If true, this ability will automatically end after OnItemUsed finishes. Defaults to true. Uncheck in Blueprint if you want the ability to remain active for montages, channels, or manual EndAbility calls. */
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category="Inventory|Item")
+    bool bShouldEndAbilityOnEnd = true;
+
     /** Tracks whether this item was already consumed during OnItemUsed execution to avoid double-consumption. */
     UPROPERTY(Transient, BlueprintReadOnly, Category="Inventory|Context")
     bool bWasConsumedDuringUse = false;
@@ -75,6 +79,10 @@ public:
     /** Manually removes/decrements the source item from the inventory (alias for ConsumeSourceItem). */
     UFUNCTION(BlueprintCallable, Category="Inventory|Action")
     bool RemoveSourceItem(int32 Amount = 1);
+
+    /** Forcibly ends this ability if it is currently active. */
+    UFUNCTION(BlueprintCallable, Category="Inventory|Ability")
+    void EndItemAbility();
 
     // --- Events (Return bool: return true if successful, false if failed/cancelled) ---
 

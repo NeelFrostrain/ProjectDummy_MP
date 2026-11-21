@@ -21,7 +21,7 @@ public:
     UPROPERTY(ReplicatedUsing = OnRep_ItemData, EditAnywhere, BlueprintReadWrite, Category = "Item", meta = (ExposeOnSpawn = "true"))
     TObjectPtr<UInventoryItemData> ItemData;
 
-    UPROPERTY(ReplicatedUsing=OnRep_Quantity, EditAnywhere, BlueprintReadWrite, Category="Item", meta=(ClampMin="1"))
+    UPROPERTY(ReplicatedUsing = OnRep_Quantity, EditAnywhere, BlueprintReadWrite, Category = "Item", meta = (ClampMin = "1", ExposeOnSpawn = "true"))
     int32 Quantity = 1;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Item", meta=(DeprecatedProperty, DeprecationMessage="Actor is no longer destroyed on pickup. It is hidden and collision disabled instead."))

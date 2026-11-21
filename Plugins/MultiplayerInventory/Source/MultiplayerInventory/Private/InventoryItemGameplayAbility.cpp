@@ -4,6 +4,7 @@
 UInventoryItemGameplayAbility::UInventoryItemGameplayAbility()
 {
     InstancingPolicy = EGameplayAbilityInstancingPolicy::InstancedPerActor;
+    bShouldEndAbilityOnEnd = true;
 }
 
 bool UInventoryItemGameplayAbility::CanUseItem(UInventoryItemData* InItemData) const
@@ -43,6 +44,14 @@ bool UInventoryItemGameplayAbility::ConsumeSourceItem(int32 Amount)
 bool UInventoryItemGameplayAbility::RemoveSourceItem(int32 Amount)
 {
     return ConsumeSourceItem(Amount);
+}
+
+void UInventoryItemGameplayAbility::EndItemAbility()
+{
+    if (IsActive())
+    {
+        K2_EndAbility();
+    }
 }
 
 bool UInventoryItemGameplayAbility::OnItemSelected_Implementation(UInventoryItemData* InItemData, const FGameplayTagContainer& InItemTags)

@@ -101,6 +101,8 @@ Item behavior is **modular** and driven by **Gameplay Tags** inside Gameplay Abi
 Create a Blueprint based on `UInventoryItemGameplayAbility` (e.g. `GA_HealthPotion` or `GA_Rifle`).
 
 ### 2. Ability Properties & Context
+- **`bShouldEndAbilityOnEnd`**: Boolean (`true` by default). When `true`, automatically ends the ability (`K2_EndAbility`) after `OnItemUsed` finishes. Uncheck in Blueprint defaults (`false`) if the ability needs to remain active (for example, playing montages, charging, channeling, or ending manually).
+- **`bConsumeOnUse`**: Boolean (`false` by default on ability; overridden by ItemData). Automatically consumes 1 stack when `OnItemUsed` succeeds unless already consumed.
 - **`ItemData`**: Defaults to the assigned Data Asset.
 - **`RequiredItemTags`** / **`BlockedItemTags`**: Enforce tag prerequisites on activation.
 - **`GetSourceItemTags()`**: Access tags on the activating item.

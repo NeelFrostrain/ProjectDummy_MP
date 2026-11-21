@@ -699,9 +699,15 @@ bool UInventoryComponent::ExecuteItemEffects(UInventoryItemData* ItemData, EInve
         {
             ConsumeSlotItem(Container, SlotIndex, 1);
         }
-        return true;
     }
-    return false;
+
+    // Automatically end ability after use if bShouldEndAbilityOnEnd is true
+    if (Ability->bShouldEndAbilityOnEnd && Ability->IsActive())
+    {
+        Ability->EndItemAbility();
+    }
+
+    return bSuccess;
 }
 
 void UInventoryComponent::NotifyItemSelected(UInventoryItemData* ItemData)
