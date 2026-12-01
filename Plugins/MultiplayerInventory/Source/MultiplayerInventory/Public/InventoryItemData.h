@@ -53,6 +53,12 @@ public:
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Item|Tags")
     FGameplayTagContainer ItemTags;
 
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Item|Ai")
+    bool bCanBeUseByAi = false;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Item|Geen")
+    bool bIsAffectedByGreenFog = false;
+
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Item|Tags")
     FGameplayTag EffectTags;
 
