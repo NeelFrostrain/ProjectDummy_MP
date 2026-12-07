@@ -243,6 +243,30 @@ public:
     UFUNCTION(BlueprintPure, Category="Inventory|Query")
     bool HasEmptySlot(EInventoryContainer Container) const;
 
+    // Returns true if there is at least one occupied slot (quantity > 0) in the container
+    UFUNCTION(BlueprintPure, Category="Inventory|Query")
+    bool HasAnyItemInContainer(EInventoryContainer Container = EInventoryContainer::Hotbar) const;
+
+    // Returns true if the hotbar contains at least one item
+    UFUNCTION(BlueprintPure, Category="Inventory|Query")
+    bool HasAnyHotbarItem() const;
+
+    // Returns indices of all occupied slots in the container
+    UFUNCTION(BlueprintPure, Category="Inventory|Query")
+    TArray<int32> GetUsedSlotIndices(EInventoryContainer Container = EInventoryContainer::Hotbar) const;
+
+    // First occupied slot index in the container, or INDEX_NONE (-1) if empty
+    UFUNCTION(BlueprintPure, Category="Inventory|Query")
+    int32 GetFirstOccupiedSlotIndex(EInventoryContainer Container = EInventoryContainer::Hotbar) const;
+
+    // Picks a random occupied slot in the container; returns false if empty
+    UFUNCTION(BlueprintPure, Category="Inventory|Query")
+    bool GetRandomOccupiedSlot(EInventoryContainer Container, int32& OutSlotIndex, UInventoryItemData*& OutItemData, int32& OutQuantity) const;
+
+    // Picks a random occupied slot in the hotbar without changing selection; returns false if empty
+    UFUNCTION(BlueprintPure, Category="Inventory|Query")
+    bool GetRandomHotbarItem(int32& OutSlotIndex, UInventoryItemData*& OutItemData, int32& OutQuantity) const;
+
     // Checks if a specific slot is empty
     UFUNCTION(BlueprintPure, Category="Inventory|Query")
     bool IsSlotEmpty(EInventoryContainer Container, int32 SlotIndex) const;
@@ -338,6 +362,10 @@ public:
     // Selects hotbar slot (0 to 6), activating its ability and deactivating the previously selected item's ability.
     UFUNCTION(BlueprintCallable, Category="Inventory|Hotbar", meta=(DisplayName="Select Hotbar Item"))
     bool SelectHotbarItem(int32 Index);
+
+    // Picks a random occupied hotbar slot and selects it (useful for AI). Returns false if hotbar is empty.
+    UFUNCTION(BlueprintCallable, Category="Inventory|Hotbar")
+    bool SelectRandomHotbarItem(UInventoryItemData*& OutItemData, int32& OutQuantity);
 
     // Advances to next hotbar slot. Returns the newly selected index.
     UFUNCTION(BlueprintCallable, Category="Inventory|Hotbar")

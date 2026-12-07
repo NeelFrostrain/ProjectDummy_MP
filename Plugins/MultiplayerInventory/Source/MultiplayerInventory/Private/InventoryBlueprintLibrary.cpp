@@ -133,6 +133,33 @@ TArray<int32> UInventoryBlueprintLibrary::FindEmptySlotIndices(const TArray<FInv
     return Indices;
 }
 
+TArray<int32> UInventoryBlueprintLibrary::FindOccupiedSlotIndices(const TArray<FInventorySlot>& Slots)
+{
+    TArray<int32> Indices;
+    for (int32 i = 0; i < Slots.Num(); ++i)
+    {
+        if (Slots[i].ItemData && Slots[i].Quantity > 0)
+        {
+            Indices.Add(i);
+        }
+    }
+    return Indices;
+}
+
+bool UInventoryBlueprintLibrary::GetRandomOccupiedSlotFromArray(const TArray<FInventorySlot>& Slots, FInventorySlot& OutSlot)
+{
+    TArray<int32> OccupiedIndices = FindOccupiedSlotIndices(Slots);
+    if (OccupiedIndices.Num() == 0)
+    {
+        OutSlot = FInventorySlot();
+        return false;
+    }
+
+    const int32 RandomArrayIdx = OccupiedIndices[FMath::RandRange(0, OccupiedIndices.Num() - 1)];
+    OutSlot = Slots[RandomArrayIdx];
+    return true;
+}
+
 TArray<UInventorySlotWidget*> UInventoryBlueprintLibrary::SetupSlotWidgets(UInventoryComponent* InventoryComponent, EInventoryContainer Container, const TArray<UInventorySlotWidget*>& InWidgets)
 {
     if (InventoryComponent)

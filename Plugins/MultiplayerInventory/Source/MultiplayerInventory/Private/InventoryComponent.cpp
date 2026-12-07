@@ -315,6 +315,71 @@ bool UInventoryComponent::HasEmptySlot(EInventoryContainer Container) const
     return FindFirstEmptySlot(Container) != INDEX_NONE;
 }
 
+bool UInventoryComponent::HasAnyItemInContainer(EInventoryContainer Container) const
+{
+    return GetFirstOccupiedSlotIndex(Container) != INDEX_NONE;
+}
+
+bool UInventoryComponent::HasAnyHotbarItem() const
+{
+    return HasAnyItemInContainer(EInventoryContainer::Hotbar);
+}
+
+TArray<int32> UInventoryComponent::GetUsedSlotIndices(EInventoryContainer Container) const
+{
+    TArray<int32> Indices;
+    const FInventoryArray& Arr = (Container == EInventoryContainer::Hotbar) ? HotbarSlots : InventorySlots;
+    for (const FInventorySlot& Slot : Arr.Slots)
+    {
+        if (Slot.ItemData && Slot.Quantity > 0)
+        {
+            Indices.Add(Slot.SlotIndex);
+        }
+    }
+    return Indices;
+}
+
+int32 UInventoryComponent::GetFirstOccupiedSlotIndex(EInventoryContainer Container) const
+{
+    const FInventoryArray& Arr = (Container == EInventoryContainer::Hotbar) ? HotbarSlots : InventorySlots;
+    for (const FInventorySlot& Slot : Arr.Slots)
+    {
+        if (Slot.ItemData && Slot.Quantity > 0)
+        {
+            return Slot.SlotIndex;
+        }
+    }
+    return INDEX_NONE;
+}
+
+bool UInventoryComponent::GetRandomOccupiedSlot(EInventoryContainer Container, int32& OutSlotIndex, UInventoryItemData*& OutItemData, int32& OutQuantity) const
+{
+    OutSlotIndex = INDEX_NONE;
+    OutItemData = nullptr;
+    OutQuantity = 0;
+
+    const TArray<int32> UsedIndices = GetUsedSlotIndices(Container);
+    if (UsedIndices.Num() == 0)
+    {
+        return false;
+    }
+
+    const int32 RandomIdx = UsedIndices[FMath::RandRange(0, UsedIndices.Num() - 1)];
+    if (const FInventorySlot* Slot = FindSlot(Container, RandomIdx))
+    {
+        OutSlotIndex = Slot->SlotIndex;
+        OutItemData = Slot->ItemData;
+        OutQuantity = Slot->Quantity;
+        return OutItemData != nullptr && OutQuantity > 0;
+    }
+    return false;
+}
+
+bool UInventoryComponent::GetRandomHotbarItem(int32& OutSlotIndex, UInventoryItemData*& OutItemData, int32& OutQuantity) const
+{
+    return GetRandomOccupiedSlot(EInventoryContainer::Hotbar, OutSlotIndex, OutItemData, OutQuantity);
+}
+
 bool UInventoryComponent::IsSlotEmpty(EInventoryContainer Container, int32 SlotIndex) const
 {
     const FInventorySlot* Slot = FindSlot(Container, SlotIndex);
@@ -397,6 +462,16 @@ bool UInventoryComponent::SelectHotbarSlot(int32 Index)
 bool UInventoryComponent::SelectHotbarItem(int32 Index)
 {
     return RequestSelectHotbar(Index);
+}
+
+bool UInventoryComponent::SelectRandomHotbarItem(UInventoryItemData*& OutItemData, int32& OutQuantity)
+{
+    int32 RandomSlotIndex = INDEX_NONE;
+    if (!GetRandomHotbarItem(RandomSlotIndex, OutItemData, OutQuantity))
+    {
+        return false;
+    }
+    return SelectHotbarItem(RandomSlotIndex);
 }
 
 void UInventoryComponent::NotifyInventoryChanged()

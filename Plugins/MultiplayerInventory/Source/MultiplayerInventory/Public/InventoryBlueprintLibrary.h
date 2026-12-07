@@ -57,6 +57,14 @@ public:
     UFUNCTION(BlueprintPure, Category="Inventory|Slot")
     static TArray<int32> FindEmptySlotIndices(const TArray<FInventorySlot>& Slots);
 
+    // Returns array of indices of all occupied slots
+    UFUNCTION(BlueprintPure, Category="Inventory|Slot")
+    static TArray<int32> FindOccupiedSlotIndices(const TArray<FInventorySlot>& Slots);
+
+    // Picks a random occupied slot from an array of slots; returns false if none are occupied
+    UFUNCTION(BlueprintPure, Category="Inventory|Slot")
+    static bool GetRandomOccupiedSlotFromArray(const TArray<FInventorySlot>& Slots, FInventorySlot& OutSlot);
+
     // Sets up an array of slot widgets with an inventory component, assigning their SlotIndex to match their Array Index. Returns the widgets array.
     UFUNCTION(BlueprintCallable, Category="Inventory|UI", meta=(DisplayName="Setup Slot Widgets with Component"))
     static TArray<class UInventorySlotWidget*> SetupSlotWidgets(UInventoryComponent* InventoryComponent, EInventoryContainer Container, const TArray<class UInventorySlotWidget*>& InWidgets);
