@@ -29,6 +29,10 @@
 		{
 			"Name": "ImagePlate",
 			"Enabled": true
+		},
+		{
+			"Name": "ActorLocker",
+			"Enabled": true
 		}
 	]
 }
